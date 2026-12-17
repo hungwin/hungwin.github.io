@@ -191,3 +191,6 @@ img { max-width: 100%; }
 .backstory > p:last-child { margin-bottom: 0; }
 :root[data-theme="dark"] .backstory { --frame: #fff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .backstory { --frame: #fff; } }
+
+/* Backstory text is smaller than the main paragraphs */
+.backstory p { font-size: .9em; line-height: 1.6; }
