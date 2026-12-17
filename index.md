@@ -65,6 +65,19 @@ title: Home
         var cs = getComputedStyle(fig);
         var nx = F.left - R.left - (parseFloat(cs.marginLeft) || 2 * gap) / 2;
         var ny = F.bottom - R.top + (parseFloat(cs.marginBottom) || 2 * gap) / 2;
+        // Place the notch in the gap between the last line beside the photo and the first full-width line below it.
+        var rects = [];
+        box.querySelectorAll('p').forEach(function (p) {
+          var rg = document.createRange(); rg.selectNodeContents(p);
+          Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width > 1) rects.push(r); });
+        });
+        var fb = F.bottom + (parseFloat(cs.marginBottom) || 0);
+        var below = rects.filter(function (r) { return r.top >= fb - 2; }).sort(function (a, b) { return a.top - b.top; });
+        if (below.length) {
+          var t = below[0].top, pb = F.bottom;
+          rects.forEach(function (r) { if (r.top < t - 1 && r.bottom > pb) pb = r.bottom; });
+          ny = Math.max(F.bottom - R.top, (t + pb) / 2 - R.top);
+        }
         var notch = F.right > R.left && F.left < R.right && F.bottom > R.top && F.top < R.bottom && nx > 2 * r && ny < h - 2 * r;
         var d;
         if (notch) {
