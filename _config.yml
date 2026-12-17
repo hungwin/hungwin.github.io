@@ -6,8 +6,6 @@ baseurl: ""    # leave empty for username.github.io
 
 author:
   name: Hung Nguyen
-  tagline: Undergraduate at Purdue studying how AI systems fail and when a result can be trusted.
-  email_display: "nguy1215 @ purdue . edu"   # written out to avoid spam bots
   photo: /assets/img/pic.png             # replace with /assets/img/profile.jpg
   scholar: "https://scholar.google.com/citations?user=ATpyNbUAAAAJ&hl=en"
   github: "https://github.com/hungbri288"
