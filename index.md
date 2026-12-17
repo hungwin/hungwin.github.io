@@ -82,7 +82,8 @@ title: Home
       }
       window.addEventListener('resize', frame);
       window.addEventListener('load', frame);
-      if (window.ResizeObserver) new ResizeObserver(frame).observe(document.getElementById('backstory'));
+      if (window.ResizeObserver) { var ro = new ResizeObserver(frame); ro.observe(document.getElementById('backstory')); ro.observe(document.querySelector('.photo')); }
+      document.getElementById('email-toggle').addEventListener('click', function () { setTimeout(frame, 0); });
     })();
   </script>
 

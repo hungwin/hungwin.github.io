@@ -193,4 +193,4 @@ img { max-width: 100%; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .backstory { --frame: #fff; } }
 
 /* Backstory text is smaller than the main paragraphs */
-.backstory p { font-size: .9em; line-height: 1.6; }
+.backstory p { font-size: .75em; line-height: 1.55; }
