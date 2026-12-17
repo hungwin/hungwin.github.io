@@ -76,7 +76,8 @@ title: Home
         if (wide.length) {
           var t = wide[0].top, pb = F.top;
           rects.forEach(function (r) { if (r.top < t - 1 && r.bottom > pb) pb = r.bottom; });
-          ny = Math.max(F.bottom - R.top, (t + pb) / 2 - R.top);
+          // hug the photo column with the same gap as on its left, unless a full-width line is closer than that
+          ny = Math.max(F.bottom - R.top, Math.min(F.bottom - R.top + gap, (t + pb) / 2 - R.top));
         }
         var notch = F.right > R.left && F.left < R.right && F.bottom > R.top && F.top < R.bottom && nx > 2 * r && ny < h - 2 * r;
         var d;
