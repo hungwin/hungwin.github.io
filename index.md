@@ -46,13 +46,21 @@ title: Home
     })();
   </script>
 
-  <p>I'm an undergraduate at <a href="https://www.purdue.edu">Purdue University</a> studying mathematics and statistics, with a minor in computer science. I study how AI systems fail and how to tell when a result can be trusted. It started when changing only how retrieved information was formatted in a prompt made an AI agent work much better. Not knowing why bothered me more than the improvement pleased me.</p>
+  <p>I'm an undergraduate at <a href="https://www.purdue.edu">Purdue University</a> studying mathematics and statistics, with a minor in computer science. I'm interested in making AI systems safer to use and in understanding why their reasoning fails.</p>
+
+  <!-- BACKSTORY START -->
+  <p>I've always been curious. When I was 8 (Fun fact: my lucky number!), a friend told me about SimSimi, a chatbot that was a sort of early ChatGPT. I loved talking to it, but I kept wondering how it could mimic human language so well. For a while I assumed people in other countries were typing the replies in disguise. But the answers came too fast and were too family-friendly (I tested that by throwing some bad words at it, of course :D), so I was determined that no one was sitting behind a screen talking to me.</p>
+
+  <p>The turning point came when I was 16 and ChatGPT took off. It clicked that a chatbot is a whole system built by a whole company. In my last year of high school I dug in, working through Andrew Ng's deep learning specialization on Coursera (shout out to him), and realized it was all math. So I chose to major in math and statistics. In my first year at Purdue, though, I noticed my coursework had little to do with technology, so I added a CS minor in the start of my sophomore year.</p>
+
+  <p>Early ChatGPT was not very good. It sometimes gave me nonsense, and it followed every command I gave it. That made me think that without safeguards, people with bad intentions could use it to their advantage, and it is why I care about protecting these systems.</p>
+  <!-- BACKSTORY END -->
 
   <p>In Prof. Shu Hu's M2 Lab at Purdue, I'm first author on two papers under review on imbalanced learning for deepfake detection: training detectors to perform evenly across real images and every generator, not just well on average.</p>
 
-  <p>Now I'm studying reasoning models that reach a correct answer and then talk themselves out of it. In industry, I've built LLM agents and retrieval systems, including an agent harness that turns each failure into a test case. I plan to apply to PhD programs.</p>
+  <p>Now I'm studying reasoning models that reach a correct answer and then talk themselves out of it. The question behind this work comes from a result I couldn't explain: changing only how retrieved information was formatted in a prompt made an AI agent work much better, and not knowing why bothered me more than the improvement pleased me. In industry, I've built LLM agents and retrieval systems, including an agent harness that turns each failure into a test case. I plan to apply to PhD programs.</p>
 
-  <p>(Ever since I started cooking for myself and got out of the dining halls, I've been addicted to yogurt bowls with frozen blueberries, bananas, and strawberries. One bowl is about 200 calories and 17g of protein, and it's the little icon in your browser tab!)</p>
+  <p>(Ever since I started cooking for myself and left the dining halls, I've been hooked on yogurt bowls with frozen blueberries, bananas, and strawberries. One bowl is about 200 calories and 17 g of protein, and it's the little icon in your browser tab!)</p>
 </div>
 
 <h2>news</h2>
