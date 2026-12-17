@@ -144,3 +144,16 @@ img { max-width: 100%; }
 .photo .email-img.show { display: block; width: 62%; margin: 0 auto .2rem; }
 .email-toggle { background: none; border: 0; padding: 0; margin: 0; font: inherit; line-height: 0; cursor: pointer; color: var(--muted); display: inline-flex; }
 .email-toggle:hover, .email-toggle[aria-expanded="true"] { color: var(--link); }
+
+/* Collapsible backstory */
+.backstory { margin: 1rem 0; }
+.backstory summary { display: inline-block; list-style: none; border: 1px solid var(--rule); border-radius: 4px; padding: .35rem .8rem; color: var(--link); cursor: pointer; font-size: 0; }
+.backstory summary::-webkit-details-marker { display: none; }
+.backstory summary:hover { border-color: var(--link); }
+.backstory summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.backstory summary::before { content: "Read my backstory"; font-size: .9rem; }
+.backstory[open] summary::before { content: "Hide my backstory"; }
+.backstory[open] .backstory-body { animation: backstory-in .25s ease-out; }
+.backstory-body { margin-top: 1rem; }
+@keyframes backstory-in { from { opacity: 0; transform: translateY(-.4rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .backstory[open] .backstory-body { animation: none; } }
