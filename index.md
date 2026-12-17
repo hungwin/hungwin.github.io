@@ -32,6 +32,7 @@ title: Home
         </a></li>
         {% endif %}
       </ul>
+      <button type="button" id="backstory-toggle" class="backstory-toggle" aria-expanded="false" aria-controls="backstory">Read my backstory</button>
     </figcaption>
   </figure>
   <script>
@@ -44,28 +45,61 @@ title: Home
         b.setAttribute('aria-label', show ? 'Hide email address' : 'Show email address');
       });
     })();
+    (function () {
+      var b = document.getElementById('backstory-toggle');
+      b.addEventListener('click', function () {
+        var box = document.getElementById('backstory');
+        var open = box.hasAttribute('hidden');
+        if (open) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
+        b.setAttribute('aria-expanded', open);
+        b.textContent = open ? 'Hide my backstory' : 'Read my backstory';
+        frame();
+      });
+      // Draw the outline: a rounded box with a rounded notch around the photo column.
+      function frame() {
+        var box = document.getElementById('backstory');
+        if (box.hasAttribute('hidden')) return;
+        var fig = document.querySelector('.photo'), path = box.querySelector('path');
+        var R = box.getBoundingClientRect(), F = fig.getBoundingClientRect();
+        var w = R.width, h = R.height, r = 12, gap = 14;
+        var cs = getComputedStyle(fig);
+        var nx = F.left - R.left - (parseFloat(cs.marginLeft) || 2 * gap) / 2;
+        var ny = F.bottom - R.top + (parseFloat(cs.marginBottom) || 2 * gap) / 2;
+        var notch = F.right > R.left && F.left < R.right && F.bottom > R.top && F.top < R.bottom && nx > 2 * r && ny < h - 2 * r;
+        var d;
+        if (notch) {
+          d = 'M' + r + ' 0H' + (nx - r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r +
+              'V' + (ny - r) + 'a' + r + ' ' + r + ' 0 0 0 ' + r + ' ' + r +
+              'H' + (w - r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r;
+        } else {
+          d = 'M' + r + ' 0H' + (w - r) + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + r;
+        }
+        d += 'V' + (h - r) + 'a' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' ' + r +
+             'H' + r + 'a' + r + ' ' + r + ' 0 0 1 ' + (-r) + ' ' + (-r) +
+             'V' + r + 'a' + r + ' ' + r + ' 0 0 1 ' + r + ' ' + (-r) + 'Z';
+        path.setAttribute('d', d);
+        box.classList.add('has-frame');
+      }
+      window.addEventListener('resize', frame);
+      window.addEventListener('load', frame);
+      if (window.ResizeObserver) new ResizeObserver(frame).observe(document.getElementById('backstory'));
+    })();
   </script>
 
-  <p>I'm an undergraduate at <a href="https://www.purdue.edu">Purdue University</a> studying mathematics and statistics, with a minor in computer science. I'm interested in making AI systems safer to use and in understanding why their reasoning fails.</p>
+    <p>I'm an undergraduate at <a href="https://www.purdue.edu/">Purdue University</a> studying mathematics and statistics, with a minor in computer science. I'm interested in making AI systems safer to use and in understanding why their reasoning fails.</p>
 
-  <!-- BACKSTORY START -->
-  <details class="backstory">
-    <summary>Read my backstory</summary>
-    <div class="backstory-body">
-  <p>I've always been curious. When I was 8 (Fun fact: my lucky number!), a friend told me about SimSimi, a chatbot that was a sort of early ChatGPT. I loved talking to it, but I kept wondering how it could mimic human language so well. For a while I assumed people in other countries were typing the replies in disguise. But the answers came too fast and were too family-friendly (I tested that by throwing some bad words at it, of course :D), so I was determined that no one was sitting behind a screen talking to me.</p>
+  <div id="backstory" class="backstory" hidden>
+  <svg class="backstory-frame" aria-hidden="true"><path/></svg>
+  <p>I've always been curious. When I was 8 (my lucky number), a friend told me about SimSimi, a chatbot that was a sort of early ChatGPT. I loved talking to it, but I kept wondering how it could mimic human language so well. For a while I assumed people in other countries were typing the replies in disguise. But the answers came too fast and were too family-friendly (I tested that by throwing some bad words at it, of course), so I decided no one was sitting behind a screen.</p>
 
-  <p>The turning point came when I was 16 and ChatGPT took off. It clicked that a chatbot is a whole system built by a whole company. In my last year of high school I dug in, working through Andrew Ng's deep learning specialization on Coursera (shout out to him), and realized it was all math. So I chose to major in math and statistics. In my first year at Purdue, though, I noticed my coursework had little to do with technology, so I added a CS minor in the start of my sophomore year.</p>
+  <p>The turning point came when I was 16 and ChatGPT took off. It clicked that a chatbot is a whole system built by a whole company. In my last year of high school I dug in, working through Andrew Ng's deep learning specialization on Coursera (shout out to him), and realized it was all math. So I chose to major in math and statistics. In my first year at Purdue, though, I noticed my coursework had little to do with technology, so I added a CS minor in my sophomore year.</p>
 
   <p>Early ChatGPT was not very good. It sometimes gave me nonsense, and it followed every command I gave it. That made me think that without safeguards, people with bad intentions could use it to their advantage, and it is why I care about protecting these systems.</p>
-    </div>
-  </details>
-  <!-- BACKSTORY END -->
+  </div>
 
-  <p>In Prof. Shu Hu's M2 Lab at Purdue, I'm first author on two papers under review on imbalanced learning for deepfake detection: training detectors to perform evenly across real images and every generator, not just well on average.</p>
+  <p>In Prof. Shu Hu's M2 Lab, I'm first author on two papers under review on imbalanced learning for deepfake detection. Now I'm studying reasoning models that reach a correct answer and then talk themselves out of it. In industry, I've built LLM agents and retrieval systems. I plan to apply to PhD programs.</p>
 
-  <p>Now I'm studying reasoning models that reach a correct answer and then talk themselves out of it. The question behind this work comes from a result I couldn't explain: changing only how retrieved information was formatted in a prompt made an AI agent work much better, and not knowing why bothered me more than the improvement pleased me. In industry, I've built LLM agents and retrieval systems, including an agent harness that turns each failure into a test case. I plan to apply to PhD programs.</p>
-
-  <p>(Ever since I started cooking for myself and left the dining halls, I've been hooked on yogurt bowls with frozen blueberries, bananas, and strawberries. One bowl is about 200 calories and 17 g of protein, and it's the little icon in your browser tab!)</p>
+  <p>(Off the clock, I'm hooked on yogurt bowls with frozen berries and bananas. One is the little icon in your browser tab!)</p>
 </div>
 
 <h2>news</h2>

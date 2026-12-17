@@ -157,3 +157,37 @@ img { max-width: 100%; }
 .backstory-body { margin-top: 1rem; }
 @keyframes backstory-in { from { opacity: 0; transform: translateY(-.4rem); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .backstory[open] .backstory-body { animation: none; } }
+
+/* Backstory toggle: small button under the photo and icons.
+   Delete any older .backstory / details.backstory / summary rules first. */
+.backstory-toggle {
+  display: block;
+  margin: .6rem auto 0;
+  padding: .15rem .6rem;
+  font: inherit;
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  font-size: .65rem;
+  line-height: 1.4;
+  color: var(--link);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.backstory-toggle:hover { border-color: var(--link); }
+.backstory-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.backstory:not([hidden]) { animation: backstory-in .25s ease-out; }
+@keyframes backstory-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .backstory:not([hidden]) { animation: none; } }
+
+/* Backstory frame: black in light mode, white in dark mode */
+.backstory { --frame: #000; position: relative; border: 1px solid var(--frame); border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+/* keep the photo column (and its buttons) clickable above the framed box */
+.photo { position: relative; z-index: 1; }
+.backstory.has-frame { border-color: transparent; }
+.backstory-frame { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+.backstory-frame path { fill: none; stroke: var(--frame); stroke-width: 1; stroke-linejoin: round; transform: translate(1px, 1px); }
+.backstory > .backstory-frame + p { margin-top: 0; }
+.backstory > p:last-child { margin-bottom: 0; }
+:root[data-theme="dark"] .backstory { --frame: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .backstory { --frame: #fff; } }
