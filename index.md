@@ -71,10 +71,10 @@ title: Home
           var rg = document.createRange(); rg.selectNodeContents(p);
           Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width > 1) rects.push(r); });
         });
-        var fb = F.bottom + (parseFloat(cs.marginBottom) || 0);
-        var below = rects.filter(function (r) { return r.top >= fb - 2; }).sort(function (a, b) { return a.top - b.top; });
-        if (below.length) {
-          var t = below[0].top, pb = F.bottom;
+        // A line that reaches past the photo's left edge has cleared the float: the notch goes just above the first such line.
+        var wide = rects.filter(function (r) { return r.bottom > F.top && r.right > F.left - 2; }).sort(function (a, b) { return a.top - b.top; });
+        if (wide.length) {
+          var t = wide[0].top, pb = F.top;
           rects.forEach(function (r) { if (r.top < t - 1 && r.bottom > pb) pb = r.bottom; });
           ny = Math.max(F.bottom - R.top, (t + pb) / 2 - R.top);
         }
