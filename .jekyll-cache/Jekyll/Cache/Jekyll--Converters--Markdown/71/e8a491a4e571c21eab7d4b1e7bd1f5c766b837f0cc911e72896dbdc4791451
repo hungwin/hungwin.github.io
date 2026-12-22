@@ -1,0 +1,16 @@
+I"ò
+<div class="entry">
+  <div class="title">Balanced loss for deepfake detection</div>
+  <div>A training loss that pushes a detector to perform evenly across real images and every generator, instead of doing well on average. It is for researchers building detectors that need to catch fakes from sources they rarely saw in training.</div>
+  <div class="tags">deepfake detection, imbalanced learning</div>
+  
+</div>
+
+<div class="entry">
+  <div class="title">Agent harness and evaluation</div>
+  <div>A prototype agent harness with tool use and skill loading, plus tracing that turns each failure into a test case. It is for teams that want to know why an agent failed, not just that it did.</div>
+  <div class="tags">LLM agents, evaluation</div>
+  
+</div>
+
+:ET

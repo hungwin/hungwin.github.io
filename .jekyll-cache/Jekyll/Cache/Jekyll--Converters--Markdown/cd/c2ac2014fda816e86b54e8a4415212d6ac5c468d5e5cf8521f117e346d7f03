@@ -1,0 +1,10 @@
+I"�<p>I study how AI systems fail, and how to tell when a result can be trusted.</p>
+
+<h3 id="failures-hidden-behind-an-average">Failures hidden behind an average</h3>
+<p>A model can look good overall and still fail at the one thing that matters. A deepfake detector I trained scored 98% on real images but only 40 to 60% on fakes from each generator, so a single accuracy number made it look far better than it was. My work in Purdue’s M2 Lab is on training methods that balance performance across classes and across the sources the data comes from. The first paper focuses on deepfake detection. The second extends the idea to other settings, including medical images.</p>
+<h3 id="reasoning-models-that-lose-a-correct-answer">Reasoning models that lose a correct answer</h3>
+<p>Reasoning models write out their thinking before they answer. Sometimes the correct answer appears in that thinking and the final answer is still wrong. In an informal experiment, this happened in 3 of 10 generations that ended without a valid answer. I want to know whether we can tell, from inside the model, when a correct answer is about to be lost.</p>
+
+<h3 id="how-much-the-setup-around-a-model-matters">How much the setup around a model matters</h3>
+<p>The same model can do much better or much worse depending on how information is given to it. I saw this first when changing only the prompt format made an agent work better. I’m interested in separating what the model can do from what the system around it makes it do.</p>
+:ET
